@@ -15,18 +15,21 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="bg-muted flex-1 flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-      <div className="flex w-full max-w-sm flex-col gap-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2 self-center font-medium"
-        >
-          <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
-            <Pi className="size-4" />
-          </div>
-        </Link>
-        <LoginForm />
-      </div>
+    <div className="flex min-h-svh flex-1 flex-col items-center justify-center gap-6 p-5">
+      <Link
+        href="/"
+        className="flex min-h-11 items-center gap-2 text-lg font-bold tracking-tight"
+      >
+        <Pi className="size-6" aria-hidden />
+        {packageJson.displayName}
+      </Link>
+      <LoginForm className="w-full max-w-sm" />
+      <Link
+        href="/community/page/1"
+        className="flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+      >
+        Guarda i formulari della community
+      </Link>
     </div>
   );
 }

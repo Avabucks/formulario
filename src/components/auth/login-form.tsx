@@ -3,23 +3,22 @@ import { Button } from "@/src/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
+  CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/src/components/ui/card";
-import { Field, FieldDescription, FieldGroup } from "@/src/components/ui/field";
 import {
   signInWithCredential,
   signOut,
   GoogleAuthProvider,
 } from "firebase/auth";
-import { User } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { auth } from "@/src/lib/firebase";
 import { cn } from "@/src/lib/utils";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
+import { isInAppBrowser } from "@/src/lib/in-app-browser";
+import { InAppNotice } from "./in-app-notice";
 import { Spinner } from "../ui/spinner";
 import Script from "next/script";
 import { useTheme } from "next-themes";
@@ -36,8 +35,15 @@ export function LoginForm({
 }: React.ComponentProps<"div">) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [scriptError, setScriptError] = useState(false);
   const searchParams = useSearchParams();
+  const inApp = useSyncExternalStore(
+    () => () => {},
+    () => isInAppBrowser(navigator.userAgent),
+    () => false,
+  );
   const { resolvedTheme } = useTheme();
+  const opensFormulario = searchParams.get("next")?.startsWith("/formulario/");
 
   const saveUserAndRedirect = (user: User) => {
     localStorage.setItem("email", user.email ?? "");
@@ -65,11 +71,12 @@ export function LoginForm({
           const result = await signInWithCredential(auth, credential);
           const idToken = await result.user.getIdToken();
 
-          await fetch("/api/auth/login", {
+          const res = await fetch("/api/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ idToken }),
           });
+          if (!res.ok) throw new Error(`login ${res.status}`);
 
           saveUserAndRedirect(result.user);
         } catch (error: any) {
@@ -89,9 +96,10 @@ export function LoginForm({
         type: "standard",
         theme: resolvedTheme === "dark" ? "filled_black" : "outline",
         size: "large",
-        text: "signin_with",
-        shape: "pill",
-        width: 272,
+        text: "continue_with",
+        shape: "rectangular",
+        locale: "it",
+        width: Math.min(400, btnContainer.clientWidth || 272),
       });
     }
   };
@@ -110,82 +118,85 @@ export function LoginForm({
     }
   }, [resolvedTheme]);
 
+  const title = inApp
+    ? "Apri FormulaBase nel browser"
+    : opensFormulario
+      ? "Accedi per aprire il formulario"
+      : "Accedi o crea un account";
+
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={className} {...props}>
       <Script
         src="https://accounts.google.com/gsi/client"
         async
         defer
         onLoad={handleGoogleLoad}
+        onError={() => setScriptError(true)}
       />
-      <Card>
-        <CardHeader className="text-center">
-          <CardTitle className="text-xl">Benvenuto</CardTitle>
-          <CardDescription>Accedi con il tuo account Google</CardDescription>
+      <Card className="gap-6 pt-6">
+        <CardHeader className="gap-2 px-6">
+          <h1 className="text-xl font-semibold tracking-tight text-balance">
+            {title}
+          </h1>
+          {!inApp && (
+            <p className="leading-relaxed text-muted-foreground">
+              Ritrovi i tuoi formulari o ne inizi uno nuovo. Ti basta un account
+              Google.
+            </p>
+          )}
         </CardHeader>
-        <CardContent>
-          <form>
-            <FieldGroup>
-              <Field>
-                <div className="w-full flex flex-col items-center justify-center min-h-11">
-                  {loading && (
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                      <Spinner /> Autenticazione in corso...
-                    </div>
-                  )}
-                  <div
-                    id="google-signin-btn"
-                    style={{ colorScheme: "light" }}
-                    className={cn(
-                      "w-full flex justify-center items-center gap-2",
-                      loading ? "hidden" : "flex",
-                    )}
-                  >
-                    <Spinner data-icon="inline-start" /> Caricamento...
-                  </div>
-                </div>
-              </Field>
-              {/*
-              <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                Or continue with
-              </FieldSeparator>
-              <Field>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="m@example.com"
-                  required
-                />
-              </Field>
-              <Field>
-                <div className="flex items-center">
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <a
-                    href="#"
-                    className="ml-auto text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </a>
-                </div>
-                <Input id="password" type="password" required />
-              </Field>
-              <Field>
-                <Button type="submit">Login</Button>
-                <FieldDescription className="text-center">
-                  Don&apos;t have an account? <a href="#">Sign up</a>
-                </FieldDescription>
-              </Field>
-              */}
-            </FieldGroup>
-          </form>
+        <CardContent className="px-6">
+          {inApp && <InAppNotice />}
+          <div className={cn("min-h-11", inApp && "hidden")}>
+            {loading && (
+              <p
+                role="status"
+                className="flex min-h-11 items-center justify-center gap-2 text-sm text-muted-foreground"
+              >
+                <Spinner /> Accesso in corso...
+              </p>
+            )}
+            {scriptError && (
+              <div role="alert" className="flex flex-col gap-3 text-sm">
+                <p>
+                  Il pulsante di Google non si è caricato. Controlla la
+                  connessione o disattiva il blocco annunci.
+                </p>
+                <Button
+                  variant="outline"
+                  className="h-11"
+                  onClick={() => window.location.reload()}
+                >
+                  Ricarica la pagina
+                </Button>
+              </div>
+            )}
+            <div
+              id="google-signin-btn"
+              style={{ colorScheme: "light" }}
+              className={cn(
+                "min-h-11 w-full items-center justify-center gap-2 text-sm text-muted-foreground",
+                loading || scriptError ? "hidden" : "flex",
+              )}
+            >
+              <Spinner /> Caricamento...
+            </div>
+          </div>
         </CardContent>
+        <CardFooter className="border-t bg-muted/50 px-6 py-4">
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Accedendo accetti i{" "}
+            <Link href="/terms" className="underline underline-offset-4">
+              Termini di servizio
+            </Link>{" "}
+            e l&apos;
+            <Link href="/privacy" className="underline underline-offset-4">
+              Informativa sulla privacy
+            </Link>
+            .
+          </p>
+        </CardFooter>
       </Card>
-      <FieldDescription className="px-6 text-center">
-        Cliccando qui sotto, accetti i nostri{" "}
-        <Link href="/terms">Termini di servizio</Link> e la nostra{" "}
-        <Link href="/privacy">Informativa sulla privacy</Link>.
-      </FieldDescription>
     </div>
   );
 }

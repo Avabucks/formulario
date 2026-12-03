@@ -14,7 +14,7 @@ type ExportFormat = "pdf" | "md";
 type ExportScope = "all" | "custom";
 
 const KATEX_CSS_URL =
-  "https://cdn.jsdelivr.net/npm/katex@0.16.44/dist/katex.min.css";
+  "https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css";
 
 export function ExportSection({
   formularioId,

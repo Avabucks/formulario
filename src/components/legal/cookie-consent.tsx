@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/src/components/ui/button";
 import { Switch } from "@/src/components/ui/switch";
-import { Cookie, X, Shield, BarChart3, Settings2 } from "lucide-react";
+import { X, Shield, BarChart3, Settings2 } from "lucide-react";
 import Link from "next/link";
 import Script from "next/script";
 import { UmamiTracker } from "../analytics/umami-tracker";
@@ -96,69 +96,50 @@ export function CookieConsent() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-50 rounded-2xl border border-border/80 bg-background/95 backdrop-blur-md p-5 shadow-2xl flex flex-col gap-4 text-sm"
+            className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-50 rounded-lg border border-border bg-background p-4 shadow-lg flex flex-col gap-2 text-sm"
           >
             {!showCustomize ? (
               <>
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="bg-primary/10 p-2 rounded-xl text-primary">
-                      <Cookie className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-semibold text-base">
-                      Informativa sui cookie
-                    </h3>
-                  </div>
+                <div className="flex items-start gap-3">
+                  <p className="flex-1 leading-relaxed text-muted-foreground">
+                    Usiamo cookie tecnici e, se accetti, analitici.{" "}
+                    <Link
+                      href="/privacy"
+                      className="underline hover:text-foreground font-medium"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </p>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 rounded-full cursor-pointer"
+                    aria-label="Rifiuta e chiudi"
+                    className="size-11 -mt-2 -mr-2 cursor-pointer"
                     onClick={handleDeclineAll}
                   >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
-
-                <p className="text-muted-foreground leading-relaxed">
-                  Utilizziamo cookie tecnici e analitici per ottimizzare la tua
-                  esperienza sul sito. Puoi accettarli tutti, rifiutarli o
-                  personalizzarli. Leggi la nostra{" "}
-                  <Link
-                    href="/privacy"
-                    className="underline hover:text-foreground font-medium transition-colors"
-                  >
-                    Privacy Policy
-                  </Link>
-                  .
-                </p>
-
-                <div className="flex flex-col gap-2 mt-2">
-                  <div className="flex gap-2 w-full">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex-1 justify-center cursor-pointer font-medium"
-                      onClick={handleDeclineAll}
-                    >
-                      Rifiuta
-                    </Button>
-                    <Button
-                      variant="default"
-                      size="sm"
-                      className="flex-1 justify-center cursor-pointer font-medium"
-                      onClick={handleAcceptAll}
-                    >
-                      Accetta tutti
-                    </Button>
-                  </div>
+                <div className="grid grid-cols-3 gap-2">
                   <Button
-                    variant="ghost"
-                    size="sm"
-                    className="w-full font-medium justify-center flex items-center gap-1.5 cursor-pointer text-muted-foreground hover:text-foreground"
+                    variant="outline"
+                    className="h-11 cursor-pointer"
+                    onClick={handleDeclineAll}
+                  >
+                    Rifiuta
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="h-11 cursor-pointer"
                     onClick={openCustomize}
                   >
-                    <Settings2 className="h-4 w-4" />
-                    Personalizza cookie
+                    Scegli
+                  </Button>
+                  <Button
+                    className="h-11 cursor-pointer"
+                    onClick={handleAcceptAll}
+                  >
+                    Accetta
                   </Button>
                 </div>
               </>

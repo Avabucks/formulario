@@ -28,7 +28,7 @@ function SlideRow({
         <div className="overflow-hidden rounded-2xl border border-border bg-card aspect-video flex items-center justify-center">
           {slide.video ? (
             <video
-              src={slide.video}
+              src={isInView ? slide.video : undefined}
               autoPlay
               loop
               muted

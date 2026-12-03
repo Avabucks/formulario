@@ -3,6 +3,7 @@ import { auth } from "@/src/lib/firebase";
 import { GoogleAuthProvider, signInWithCredential } from "firebase/auth";
 import { useRouter, useSearchParams } from "next/navigation";
 import Script from "next/script";
+import { isInAppBrowser } from "@/src/lib/in-app-browser";
 import { Suspense } from "react";
 
 type User = {
@@ -33,7 +34,7 @@ export function GoogleOneTapInner() {
   };
 
   const handleGoogle = () => {
-    if (!window.google) return;
+    if (!window.google || isInAppBrowser(navigator.userAgent)) return;
 
     window.google.accounts.id.initialize({
       use_fedcm_for_prompt: true,
