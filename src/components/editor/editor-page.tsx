@@ -20,7 +20,6 @@ import {
 } from "../ui/tooltip";
 import { EditorAI } from "./chat/editor-ai";
 import {
-  ExplorerToggle,
   useExplorerVisibility,
   WorkspaceLayout,
 } from "../workspace/workspace-layout";
@@ -289,10 +288,6 @@ export function EditorPage({
     return null;
   };
 
-  const explorerToggle = (
-    <ExplorerToggle open={showExplorer} setOpen={setShowExplorer} />
-  );
-
   const viewTabs = (
     <Tabs
       value={switchView}
@@ -330,8 +325,6 @@ export function EditorPage({
     <div className="flex w-full border-b bg-muted/30 min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 overflow-x-auto scrollbar-none select-none">
       {/* Left: History & Formatting Tray */}
       <div className="flex flex-1 items-center gap-1.5 md:gap-3 min-w-0">
-        {explorerToggle}
-        <div className="h-6 w-px bg-border shrink-0 hidden sm:block" />
 
         {/* History Capsule */}
         <div className="flex items-center gap-1 shrink-0">
@@ -484,7 +477,6 @@ export function EditorPage({
       <div className="flex w-full border-b bg-muted/30 min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 overflow-x-auto scrollbar-none select-none">
         {/* Left: TakeFormulario */}
         <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
-          {explorerToggle}
           <TakeFormulario formularioId={formularioId} />
           <div className="h-6 w-px bg-border hidden sm:block" />
           {titleComponent()}

@@ -6,7 +6,6 @@ import { FormularioSettings } from "../home/formulario-settings";
 import { TakeFormulario } from "../home/take-formulario";
 import { Kbd, KbdGroup } from "../ui/kbd";
 import {
-  ExplorerToggle,
   useExplorerVisibility,
   WorkspaceLayout,
 } from "./workspace-layout";
@@ -30,14 +29,12 @@ export function FormularioWelcome({
   const header = (
     <div className="flex w-full border-b bg-background/95 backdrop-blur-xs min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 select-none">
       <div className="flex items-center gap-1.5 md:gap-3 min-w-0">
-        <ExplorerToggle open={explorerOpen} setOpen={setExplorerOpen} />
         {!formulario.editable && (
           <>
-            <div className="h-6 w-px bg-border hidden sm:block" />
             <TakeFormulario formularioId={formulario.id} />
+            <div className="h-6 w-px bg-border hidden sm:block" />
           </>
         )}
-        <div className="h-6 w-px bg-border hidden sm:block" />
         <h1 className="text-sm font-medium truncate">{formulario.titolo}</h1>
       </div>
       <FormularioSettings formularioId={formulario.id} />

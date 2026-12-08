@@ -53,9 +53,9 @@ export function ExplorerToggle({
             variant="outline"
             pressed={open}
             onPressedChange={setOpen}
-            className="h-7 w-7 md:h-8 md:w-8 text-foreground shrink-0 cursor-pointer p-0 flex items-center justify-center"
+            className="h-7 w-7 text-foreground shrink-0 cursor-pointer p-0 flex items-center justify-center"
           >
-            <PanelLeft className="size-3.5 md:size-4" />
+            <PanelLeft className="size-3.5" />
           </Toggle>
         </TooltipTrigger>
         <TooltipContent className="pr-1.5">
@@ -126,6 +126,9 @@ export function WorkspaceLayout({
           argomentoId={argomentoId}
           activeTitle={activeTitle}
           dirty={dirty}
+          leading={
+            <ExplorerToggle open={explorerOpen} setOpen={setExplorerOpen} />
+          }
         />
         {header}
         <div className="flex flex-1 min-h-0 w-full relative overflow-hidden">
