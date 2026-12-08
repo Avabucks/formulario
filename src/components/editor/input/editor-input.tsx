@@ -31,6 +31,15 @@ const darkRules = [
   { token: "markdown.code.block", foreground: "D7BA7D" },
   { token: "strong", foreground: "C586C0" },
   { token: "markup.bold.italic", foreground: "E06C75" },
+  { token: "emphasis", foreground: "9CDCFE", fontStyle: "italic" },
+  { token: "markdown.strike", foreground: "808080", fontStyle: "strikethrough" },
+  { token: "markdown.list", foreground: "6796E6" },
+  { token: "markdown.hr", foreground: "808080" },
+  { token: "markdown.table", foreground: "808080" },
+  { token: "markdown.link.text", foreground: "4FC1FF" },
+  { token: "markdown.link.url", foreground: "808080", fontStyle: "underline" },
+  { token: "markdown.link.punct", foreground: "808080" },
+  { token: "markdown.image", foreground: "DCDCAA" },
 ];
 
 const lightRules = [
@@ -42,6 +51,15 @@ const lightRules = [
   { token: "markdown.code.block", foreground: "795E26" },
   { token: "strong", foreground: "7B2FBE" },
   { token: "markup.bold.italic", foreground: "C0392B" },
+  { token: "emphasis", foreground: "001080", fontStyle: "italic" },
+  { token: "markdown.strike", foreground: "999999", fontStyle: "strikethrough" },
+  { token: "markdown.list", foreground: "0451A5" },
+  { token: "markdown.hr", foreground: "999999" },
+  { token: "markdown.table", foreground: "999999" },
+  { token: "markdown.link.text", foreground: "0070C1" },
+  { token: "markdown.link.url", foreground: "999999", fontStyle: "underline" },
+  { token: "markdown.link.punct", foreground: "999999" },
+  { token: "markdown.image", foreground: "811F3F" },
 ];
 
 function handleUnorderedList(
@@ -429,7 +447,38 @@ export function EditorInput({
           [/\$/, { token: "math.inline", next: "@mathInline" }],
           [/^#{1,6}\s.*$/, "keyword"],
           [/^\s*>.*$/, "markdown.blockquote"],
+          [/^\s*([-*_])(\s*\1){2,}\s*$/, "markdown.hr"],
+          [/^\s*(?:[-*+]|\d+[.)])\s(?:\[[ xX]\]\s)?/, "markdown.list"],
+          [
+            /(!\[)([^\]]*)(\]\()([^)]*)(\))/,
+            [
+              "markdown.link.punct",
+              "markdown.image",
+              "markdown.link.punct",
+              "markdown.link.url",
+              "markdown.link.punct",
+            ],
+          ],
+          [
+            /(\[)([^\]]*)(\]\()([^)]*)(\))/,
+            [
+              "markdown.link.punct",
+              "markdown.link.text",
+              "markdown.link.punct",
+              "markdown.link.url",
+              "markdown.link.punct",
+            ],
+          ],
+          [/\*\*\*[^*]+\*\*\*/, "markup.bold.italic"],
+          [/___[^_]+___(?![^\W_])/, "markup.bold.italic"],
           [/\*\*[^*]+\*\*/, "strong"],
+          [/__[^_]+__(?![^\W_])/, "strong"],
+          [/\*[^*\s][^*]*\*/, "emphasis"],
+          [/_[^_\s][^_]*_(?![^\W_])/, "emphasis"],
+          [/~~[^~]+~~/, "markdown.strike"],
+          [/\|/, "markdown.table"],
+          // Whole words in one go, so "_" inside snake_case never opens italic
+          [/[^\W_]+/, ""],
           [/^(`{3,}).*$/, { token: "markdown.code.block", next: "@codeBlock" }],
           [/`[^`]+`/, "markdown.code.inline"],
         ],
