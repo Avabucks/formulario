@@ -700,7 +700,7 @@ export function WorkspaceExplorer({
               }
             }}
             placeholder="Cerca argomento"
-            className="h-7 w-full rounded-md border border-input bg-transparent pl-7 pr-7 text-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring dark:bg-input/30"
+            className={`h-7 w-full rounded-md border border-input bg-transparent pl-7 text-xs ${searching ? "pr-7" : "pr-2"} outline-none placeholder:text-muted-foreground focus-visible:border-ring dark:bg-input/30`}
           />
           {searching && (
             <button
