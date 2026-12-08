@@ -26,6 +26,7 @@
         { "label": "Lista non ordinata", "keys": ["Ctrl", "Shift", "8"] },
         { "label": "Divisore", "keys": ["Ctrl", "Shift", "9"] },
         { "label": "Tabella", "keys": ["Alt", "T"] },
+        { "label": "Immagine", "keys": ["Alt", "I"] },
         { "label": "Codice inline", "keys": ["Ctrl", "Shift", "J"] },
         { "label": "Codice in blocco", "keys": ["Ctrl", "Shift", "U"] },
         { "label": "Formula inline", "keys": ["Ctrl", "Shift", "G"] },

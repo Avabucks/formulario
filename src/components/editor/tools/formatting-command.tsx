@@ -218,6 +218,13 @@ export function FormattingCommand({
                 >
                   <ImageIcon size={14} />
                   <span>Immagine</span>
+                  <CommandShortcut className="ml-auto">
+                    <KbdGroup>
+                      <Kbd>Alt</Kbd>
+                      <span>+</span>
+                      <Kbd>I</Kbd>
+                    </KbdGroup>
+                  </CommandShortcut>
                 </CommandItem>
               </CommandGroup>
 

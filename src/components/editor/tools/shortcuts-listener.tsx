@@ -87,6 +87,13 @@ export function ShortcutsListener({
           e.stopPropagation();
           globalThis.dispatchEvent(new CustomEvent("editor:open-table"));
         }
+        const isKeyI =
+          e.browserEvent.key.toLowerCase() === "i" || e.code === "KeyI";
+        if (isKeyI) {
+          e.preventDefault();
+          e.stopPropagation();
+          globalThis.dispatchEvent(new CustomEvent("editor:insert-image"));
+        }
         return;
       }
 
