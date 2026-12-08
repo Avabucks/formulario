@@ -272,7 +272,7 @@ export function EditorPage({
   const titleComponent = () => {
     if (switchView === "preview" || !editable)
       return (
-        <div className="hidden md:flex items-center gap-3 py-1 rounded-md bg-background/50">
+        <div className="hidden md:flex items-center gap-3 py-1">
           <Avatar className="h-7 w-7">
             <AvatarImage src={user?.foto_profilo} alt={user?.display_name} />
             <AvatarFallback className="text-xs font-medium">

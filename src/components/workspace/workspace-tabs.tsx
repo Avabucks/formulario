@@ -67,7 +67,7 @@ export function WorkspaceTabs({
   return (
     <div className="flex h-9 shrink-0 border-b bg-background select-none">
       {leading && (
-        <div className="flex shrink-0 items-center border-r px-1">
+        <div className="flex shrink-0 border-r">
           {leading}
         </div>
       )}

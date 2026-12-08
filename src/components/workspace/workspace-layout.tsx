@@ -50,10 +50,10 @@ export function ExplorerToggle({
       <Tooltip>
         <TooltipTrigger asChild>
           <Toggle
-            variant="outline"
             pressed={open}
             onPressedChange={setOpen}
-            className="h-7 w-7 text-foreground shrink-0 cursor-pointer p-0 flex items-center justify-center"
+            aria-label="Explorer"
+            className="h-full w-9 shrink-0 cursor-pointer rounded-none p-0 text-muted-foreground hover:bg-muted/20 hover:text-foreground aria-pressed:bg-muted/30 aria-pressed:text-foreground data-[state=on]:bg-muted/30"
           >
             <PanelLeft className="size-3.5" />
           </Toggle>
