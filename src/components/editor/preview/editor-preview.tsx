@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkBreaks from "remark-breaks";
@@ -67,7 +68,12 @@ function extractMarkdownHeadings(markdown: string) {
 export const EditorPreview = memo(function EditorPreview({
   markdownContent,
   scrollKey,
-}: Readonly<{ markdownContent: string; scrollKey?: string }>) {
+  editable = false,
+}: Readonly<{
+  markdownContent: string;
+  scrollKey?: string;
+  editable?: boolean;
+}>) {
   const patternId = `cross-${useId()}`;
   const isMobile = useIsMobile();
   const [scale, setScale] = useState(1);
@@ -392,7 +398,23 @@ export const EditorPreview = memo(function EditorPreview({
     [headings],
   );
   const previewMarkdown = () => (
-    <div ref={contentRef} className="editor p-4 md:p-9 leading-loose relative">
+    <div
+      ref={contentRef}
+      className={clsx(
+        "editor p-4 md:p-9 leading-loose relative",
+        !editable && "[&_.task-list-item>input]:pointer-events-none",
+      )}
+      onClick={(e) => {
+        const target = e.target as HTMLElement;
+        if (!editable || !target.matches(".task-list-item > input")) return;
+        const index = Array.from(
+          contentRef.current?.querySelectorAll(".task-list-item > input") ?? [],
+        ).indexOf(target);
+        globalThis.dispatchEvent(
+          new CustomEvent("editor:toggle-task", { detail: { index } }),
+        );
+      }}
+    >
       <ReactMarkdown
         remarkPlugins={remarkPlugins}
         rehypePlugins={rehypePlugins}

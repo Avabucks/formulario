@@ -15,6 +15,7 @@ import {
   UlComponent,
   OlComponent,
   LiComponent,
+  InputComponent,
 } from "../preview/markdown-components/lists";
 import {
   TableComponent,
@@ -43,6 +44,7 @@ export const markdownComponents: Components = {
   ul: UlComponent,
   ol: OlComponent,
   li: LiComponent,
+  input: InputComponent,
   strong: StrongComponent,
   em: EmComponent,
   del: DelComponent,

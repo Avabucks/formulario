@@ -6,7 +6,7 @@ export const UlComponent = ({ children, className }: any) => (
     className={cn(
       "space-y-2.5 mb-5 text-foreground/80 [&_ul]:mb-0 [&_ol]:mb-0 [&_ul]:mt-2.5 [&_ol]:mt-2.5",
       className?.includes("contains-task-list")
-        ? "list-none pl-2"
+        ? "list-none pl-8"
         : "list-disc pl-8",
     )}
   >
@@ -25,9 +25,15 @@ export const LiComponent = ({ children, className }: any) => (
     className={cn(
       "leading-relaxed text-[15px] md:text-[16px] text-foreground/90",
       className?.includes("task-list-item") &&
-        "[&>input]:mr-2 [&>input]:size-4 [&>input]:align-[-0.15em] [&>input]:accent-primary",
+        "relative [&>input]:absolute [&>input]:-left-6 [&>input]:top-[0.45em] [&>input]:size-4 [&>input]:cursor-pointer [&>input]:accent-primary",
     )}
   >
     {children}
   </li>
 );
+
+// remark-gfm renders task checkboxes disabled; the click is handled by the preview
+export const InputComponent = ({ checked, type }: any) =>
+  type === "checkbox" ? (
+    <input type="checkbox" checked={!!checked} onChange={() => {}} />
+  ) : null;

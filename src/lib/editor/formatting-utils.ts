@@ -589,3 +589,26 @@ export function checkActiveLatexOrCode(
   const latex = getIsActiveLatex(editorRef);
   return !!(latex?.kind === "double" || code);
 }
+
+// Finds the n-th task checkbox ("- [ ]") in the source, skipping fenced code,
+// in the same order the preview renders them. Returns 1-based line/column of the char inside [].
+export function findTaskCheckbox(
+  lines: string[],
+  index: number,
+): { lineNumber: number; column: number; checked: boolean } | null {
+  let inFence = false;
+  let count = 0;
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s*(```|~~~)/.test(lines[i])) inFence = !inFence;
+    if (inFence) continue;
+    const match = /^((?:\s*>)*\s*(?:[-*+]|\d+[.)])\s+\[)([ xX])\]/.exec(lines[i]);
+    if (!match) continue;
+    if (count++ === index)
+      return {
+        lineNumber: i + 1,
+        column: match[1].length + 1,
+        checked: match[2] !== " ",
+      };
+  }
+  return null;
+}

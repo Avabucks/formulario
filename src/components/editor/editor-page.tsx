@@ -327,7 +327,7 @@ export function EditorPage({
     </Tabs>
   );
   const toolbar = (
-    <div className="flex w-full border-b bg-background/95 backdrop-blur-xs min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 overflow-x-auto scrollbar-none select-none">
+    <div className="flex w-full border-b bg-muted/30 min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 overflow-x-auto scrollbar-none select-none">
       {/* Left: History & Formatting Tray */}
       <div className="flex flex-1 items-center gap-1.5 md:gap-3 min-w-0">
         {explorerToggle}
@@ -450,6 +450,7 @@ export function EditorPage({
     <EditorPreview
       markdownContent={markdownContent ?? ""}
       scrollKey={argomentoId}
+      editable={editable}
     />
   );
   const editor = (
@@ -480,7 +481,7 @@ export function EditorPage({
     }
 
     return (
-      <div className="flex w-full border-b bg-background/95 backdrop-blur-xs min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 overflow-x-auto scrollbar-none select-none">
+      <div className="flex w-full border-b bg-muted/30 min-h-14 md:min-h-15 items-center justify-between px-2.5 md:px-4 py-1.5 md:py-2 gap-2 md:gap-4 overflow-x-auto scrollbar-none select-none">
         {/* Left: TakeFormulario */}
         <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
           {explorerToggle}

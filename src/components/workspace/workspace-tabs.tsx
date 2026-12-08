@@ -66,7 +66,7 @@ export function WorkspaceTabs({
     <div
       ref={stripRef}
       role="tablist"
-      className="flex h-9 shrink-0 items-stretch overflow-x-auto overflow-y-hidden border-b bg-muted/30 scrollbar-none select-none"
+      className="flex h-9 shrink-0 items-stretch overflow-x-auto overflow-y-hidden border-b bg-background scrollbar-none select-none"
     >
       {tabs.map((id) => {
         const active = id === argomentoId;
@@ -106,8 +106,8 @@ export function WorkspaceTabs({
                 className={cn(
                   "group/tab relative flex cursor-pointer max-w-52 shrink-0 items-center gap-1.5 border-r pl-3 pr-1.5 text-[0.8rem] transition-colors",
                   active
-                    ? "bg-background text-foreground"
-                    : "text-muted-foreground hover:bg-background/60 hover:text-foreground",
+                    ? "bg-muted/30 text-foreground"
+                    : "text-muted-foreground hover:bg-muted/20 hover:text-foreground",
                 )}
               >
                 {active && (

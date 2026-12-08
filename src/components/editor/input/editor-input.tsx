@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   getOrderedListRegex,
   getUnorderedListRegex,
+  findTaskCheckbox,
 } from "@/src/lib/editor/formatting-utils";
 import { toast } from "sonner";
 import {
@@ -395,16 +396,39 @@ export function EditorInput({
       insertImages(files, target?.position);
     };
     const handleOpenPicker = () => setImagePickerOpen(true);
+    const handleToggleTask = (e: Event) => {
+      const editorInstance = editorRef.current as editor.IStandaloneCodeEditor;
+      const model = editorInstance?.getModel();
+      if (!model) return;
+      const task = findTaskCheckbox(
+        model.getLinesContent(),
+        (e as CustomEvent<{ index: number }>).detail.index,
+      );
+      if (!task) return;
+      editorInstance.executeEdits("toggle-task", [
+        {
+          range: {
+            startLineNumber: task.lineNumber,
+            startColumn: task.column,
+            endLineNumber: task.lineNumber,
+            endColumn: task.column + 1,
+          },
+          text: task.checked ? " " : "x",
+        },
+      ]);
+    };
 
     wrapper.addEventListener("paste", handlePaste, true);
     wrapper.addEventListener("dragover", handleDragOver, true);
     wrapper.addEventListener("drop", handleDrop, true);
     globalThis.addEventListener("editor:insert-image", handleOpenPicker);
+    globalThis.addEventListener("editor:toggle-task", handleToggleTask);
     return () => {
       wrapper.removeEventListener("paste", handlePaste, true);
       wrapper.removeEventListener("dragover", handleDragOver, true);
       wrapper.removeEventListener("drop", handleDrop, true);
       globalThis.removeEventListener("editor:insert-image", handleOpenPicker);
+      globalThis.removeEventListener("editor:toggle-task", handleToggleTask);
     };
     // insertImages only reads refs and argomentoId, fixed for this mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
