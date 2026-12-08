@@ -25,7 +25,7 @@ export const toggleUnorderedList = (
     isActive,
     getUnorderedListRegex,
     (line) => `- ${line}`,
-    (line) => line.replace(/^-\s/, ""),
+    (line) => line.replace(getUnorderedListRegex(), (m) => /^\s*/.exec(m)![0]),
   );
 };
 

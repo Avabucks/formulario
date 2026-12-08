@@ -59,4 +59,3 @@ export const markdownComponents: Components = {
   td: TdComponent,
 };
 
-// TODO: checkbox

@@ -121,13 +121,13 @@ export function WorkspaceLayout({
       </aside>
 
       <div className="flex flex-1 flex-col min-w-0 min-h-0">
-        {header}
         <WorkspaceTabs
           formularioId={formularioId}
           argomentoId={argomentoId}
           activeTitle={activeTitle}
           dirty={dirty}
         />
+        {header}
         <div className="flex flex-1 min-h-0 w-full relative overflow-hidden">
           {children}
         </div>

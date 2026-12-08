@@ -76,7 +76,7 @@ function handleUnorderedList(
   const isEmpty = textBeforeCursor === marker;
   const text = isEmpty
     ? new RegExp(/^\s*/).exec(marker)?.[0] || ""
-    : "\n" + marker;
+    : "\n" + marker.replace(/\[[xX]\]/, "[ ]");
   const range = isEmpty
     ? new monaco.Range(
         position.lineNumber,

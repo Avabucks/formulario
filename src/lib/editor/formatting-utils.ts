@@ -48,7 +48,7 @@ export const getItalicRegex = () => /_(.*?)_/g; // Fixed typo: changed /_(. +?)_
 export const getQuoteRegex = () => /^>\s/;
 
 export const getOrderedListRegex = () => /^\s*\d+\.\s/;
-export const getUnorderedListRegex = () => /^\s*[-*]\s/;
+export const getUnorderedListRegex = () => /^\s*[-*+]\s(?:\[[ xX]\]\s)?/;
 
 export const getCodeInlineRegex = () => /`(.*?)`/g;
 
