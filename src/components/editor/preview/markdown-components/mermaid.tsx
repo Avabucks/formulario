@@ -101,7 +101,7 @@ export function MermaidBlock({ code }: Readonly<{ code: string }>) {
   };
 
   return (
-    <div className="relative flex flex-col items-center bg-foreground/5 rounded-lg p-4 mb-5 w-full overflow-hidden border border-foreground/10">
+    <div className="relative flex flex-col items-center bg-foreground/5 rounded-lg p-4 w-full overflow-hidden border border-foreground/10">
       {loading && <Spinner />}
 
       {!loading && (

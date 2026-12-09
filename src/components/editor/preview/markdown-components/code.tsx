@@ -34,7 +34,7 @@ export const CodeBlock = ({ className, children, node, ...props }: any) => {
 
   if (isBlock) {
     return (
-      <pre className="my-6 bg-muted/50 border border-border rounded-lg p-4 text-[85%] font-mono overflow-x-auto text-foreground/90 leading-relaxed">
+      <pre className="bg-muted/50 border border-border rounded-lg p-4 text-[85%] font-mono overflow-x-auto text-foreground/90 leading-relaxed">
         <code>{children}</code>
       </pre>
     );
@@ -73,7 +73,7 @@ function SyntaxBlock({
   };
 
   return (
-    <div className="relative my-6 w-full rounded-lg border border-foreground/10 overflow-hidden group">
+    <div className="relative w-full rounded-lg border border-foreground/10 overflow-hidden group">
       <div className="flex items-center justify-between px-4 py-1 border-b bg-muted">
         <span className="text-[12px] lowercase font-mono">{language}</span>
         <Button variant="ghost" size="icon" onClick={handleCopy}>
