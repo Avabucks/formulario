@@ -23,7 +23,8 @@ export const OlComponent = ({ children }: any) => (
 export const LiComponent = ({ children, className }: any) => (
   <li
     className={cn(
-      "leading-relaxed text-[15px] md:text-[16px] text-foreground/90",
+      // loose lists (blank lines between items) wrap content in <p>: drop its mb-5, space children evenly
+      "leading-relaxed text-[15px] md:text-[16px] text-foreground/90 [&>p]:mb-0 [&>*+*]:mt-2.5",
       className?.includes("task-list-item") &&
         "relative [&>input]:absolute [&>input]:-left-6 [&>input]:top-[0.45em] [&>input]:size-4 [&>input]:cursor-pointer [&>input]:accent-primary",
     )}
