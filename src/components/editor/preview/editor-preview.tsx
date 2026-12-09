@@ -401,7 +401,7 @@ export const EditorPreview = memo(function EditorPreview({
     <div
       ref={contentRef}
       className={clsx(
-        "editor md-flow p-4 md:p-9 relative text-[15px] md:text-[16px] leading-relaxed text-foreground/90",
+        "editor p-4 md:p-9 leading-loose relative",
         !editable && "[&_.task-list-item>input]:pointer-events-none",
       )}
       onClick={(e) => {

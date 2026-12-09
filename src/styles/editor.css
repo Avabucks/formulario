@@ -60,32 +60,3 @@ body > [id^="mermaid-"] {
 .context-view {
   display: none !important;
 }
-
-/* Preview vertical rhythm: blocks carry no margins, spacing lives here.
-   The same rule applies at top level, inside list items and blockquotes. */
-.editor :where(.md-flow, li, blockquote > div) > * {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-.editor :is(.md-flow, blockquote > div) > * + * {
-  margin-top: 1em;
-}
-.editor li > * + * {
-  margin-top: 0.4em;
-}
-.editor li + li {
-  margin-top: 0.35em;
-}
-/* loose list (blank lines between items): items are separate blocks */
-.editor li:has(> p) + li {
-  margin-top: 1em;
-}
-.editor :is(ul, ol) {
-  padding-left: 1.75em;
-}
-.editor .md-flow > :is(h1, h2, h3, h4, h5, h6):not(:first-child) {
-  margin-top: 1.6em;
-}
-.editor .md-flow > :is(h1, h2, h3, h4, h5, h6) + * {
-  margin-top: 0.5em;
-}

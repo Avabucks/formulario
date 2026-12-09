@@ -4,6 +4,6 @@ export const ImgComponent = ({ src, alt }: any) => (
     src={src}
     alt={alt}
     loading="lazy"
-    className="block w-auto max-w-full h-auto mx-auto rounded-lg border border-border"
+    className="block w-auto max-w-full h-auto mx-auto my-6 rounded-lg border border-border"
   />
 );
