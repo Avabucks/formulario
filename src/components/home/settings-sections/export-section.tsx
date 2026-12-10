@@ -469,7 +469,7 @@ async function printPdf(markdown: string, titolo: string) {
 }
 
 const PRINT_CSS = `
-@page { size: A4; margin: 18mm 16mm; @top-center { content: ""; } @bottom-center { content: ""; } }
+@page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -478,6 +478,9 @@ body {
   color: #111;
   background: #fff;
   margin: 0;
+  padding: 18mm 16mm;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.2em 0 0.5em; break-after: avoid; }
 h1 { font-size: 24pt; margin-top: 0; }
