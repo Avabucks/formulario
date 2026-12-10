@@ -469,7 +469,7 @@ async function printPdf(markdown: string, titolo: string) {
 }
 
 const PRINT_CSS = `
-@page { size: A4; margin: 18mm 16mm; @bottom-center { content: ""; } }
+@page { size: A4; margin: 18mm 16mm; @top-center { content: ""; } @bottom-center { content: ""; } }
 * { box-sizing: border-box; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
